@@ -21,16 +21,16 @@
                 <a href="{% url 'student_dashboard' %}">Home</a>
 
                 <!-- COURSE -->
-                <div class="nav-select">
-                    <a href="{% url 'subjects' %}">Course & Syllabus</a>
+                <div class="nav-select course-select">
+                    <button type="button" class="course-trigger" aria-expanded="false" aria-controls="course-phases">Course &amp; Syllabus</button>
 
-                    <div class="select-options">
+                    <div class="select-options" id="course-phases">
 
                         {% if user.role == "medical_student" %}
 
                             <div class="phase">
-                                Phase 1 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-1">Phase 1 ▸</button>
+                                <div class="submenu" id="course-phase-1">
                                     <a href="{% url 'subject_detail' 'anatomy' %}">Anatomy</a>
                                     <a href="{% url 'subject_detail' 'physiology' %}">Physiology</a>
                                     <a href="{% url 'subject_detail' 'biochemistry' %}">Biochemistry</a>
@@ -38,8 +38,8 @@
                             </div>
 
                             <div class="phase">
-                                Phase 2 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-2">Phase 2 ▸</button>
+                                <div class="submenu" id="course-phase-2">
                                     <a href="{% url 'subject_detail' 'pharmacology-therapeutics' %}">Pharmacology & Therapeutics</a>
                                     <a href="{% url 'subject_detail' 'forensic-medicine-toxicology' %}">Forensic Medicine & Toxicology</a>
                                     <a href="{% url 'subject_detail' 'general-pathology-basic' %}">General Pathology (Basic)</a>
@@ -50,8 +50,8 @@
                             </div>
 
                             <div class="phase">
-                                Phase 3 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-3">Phase 3 ▸</button>
+                                <div class="submenu" id="course-phase-3">
                                     <a href="{% url 'subject_detail' 'community-medicine-public-health' %}">Community Medicine & Public Health</a>
                                     <a href="{% url 'subject_detail' 'pathology' %}">Pathology</a>
                                     <a href="{% url 'subject_detail' 'microbiology' %}">Microbiology</a>
@@ -62,8 +62,8 @@
                             </div>
 
                             <div class="phase">
-                                Phase 4 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-4">Phase 4 ▸</button>
+                                <div class="submenu" id="course-phase-4">
                                     <a href="{% url 'subject_detail' 'medicine' %}">Medicine & Allied Subjects</a>
                                     <a href="{% url 'subject_detail' 'surgery' %}">Surgery & Allied Subjects</a>
                                     <a href="{% url 'subject_detail' 'obstetrics-gynaecology' %}">Obstetrics & Gynaecology</a>
@@ -73,8 +73,8 @@
                         {% elif user.role == "dental_student" %}
 
                             <div class="phase">
-                                Phase 1 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-1">Phase 1 ▸</button>
+                                <div class="submenu" id="course-phase-1">
                                     <a href="{% url 'subject_detail' 'general-anatomy' %}">Anatomy (Paper - I)</a>
                                     <a href="{% url 'subject_detail' 'dental-anatomy' %}">Dental Anatomy (Paper - II)</a>
                                     <a href="{% url 'subject_detail' 'physiology-biochemistry' %}">Physiology & Biochemistry</a>
@@ -83,16 +83,16 @@
                             </div>
 
                             <div class="phase">
-                                Phase 2 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-2">Phase 2 ▸</button>
+                                <div class="submenu" id="course-phase-2">
                                     <a href="{% url 'subject_detail' 'general-pharmacology-dental-therapeutics' %}">General Pharmacology & Dental Therapeutics</a>
                                     <a href="{% url 'subject_detail' 'pathology-microbiology' %}">Pathology & Microbiology</a>
                                 </div>
                             </div>
 
                             <div class="phase">
-                                Phase 3 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-3">Phase 3 ▸</button>
+                                <div class="submenu" id="course-phase-3">
                                     <a href="{% url 'subject_detail' 'medicine-bds' %}">Medicine</a>
                                     <a href="{% url 'subject_detail' 'surgery-bds' %}">Surgery</a>
                                     <a href="{% url 'subject_detail' 'periodontology-oral-pathology' %}">Periodontology & Oral Pathology</a>
@@ -100,8 +100,8 @@
                             </div>
 
                             <div class="phase">
-                                Phase 4 ▸
-                                <div class="submenu">
+                                <button type="button" class="phase-trigger" aria-expanded="false" aria-controls="course-phase-4">Phase 4 ▸</button>
+                                <div class="submenu" id="course-phase-4">
                                     <a href="{% url 'subject_detail' 'oral-maxillofacial-surgery' %}">Oral & Maxillofacial Surgery</a>
                                     <a href="{% url 'subject_detail' 'conservative-dentistry-endodontics' %}">Conservative Dentistry & Endodontics</a>
                                     <a href="{% url 'subject_detail' 'prosthodontics' %}">Prosthodontics</a>

@@ -1,3 +1,54 @@
+/* Phase navigation: mouse hover, keyboard and touch use the same controls. */
+(() => {
+    const course = document.querySelector('.course-select');
+    if (!course) return;
+    const trigger = course.querySelector('.course-trigger');
+    const phases = Array.from(course.querySelectorAll('.phase'));
+    const setPhase = (phase, open) => {
+        phase.classList.toggle('phase-open', open);
+        phase.querySelector('.phase-trigger').setAttribute('aria-expanded', String(open));
+    };
+    const showPhase = phase => phases.forEach(p => setPhase(p, p === phase));
+    const setCourse = open => {
+        course.classList.toggle('course-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        if (!open) showPhase(null);
+    };
+    course.classList.add('enhanced');
+    course.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setCourse(true); });
+    course.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'mouse' && !course.contains(document.activeElement)) setCourse(false);
+    });
+    trigger.addEventListener('click', () => setCourse(true));
+    trigger.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault(); setCourse(true); phases[0].querySelector('.phase-trigger').focus();
+        }
+    });
+    phases.forEach(phase => {
+        const button = phase.querySelector('.phase-trigger');
+        phase.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') showPhase(phase); });
+        phase.addEventListener('pointerleave', e => {
+            if (e.pointerType === 'mouse' && !phase.contains(document.activeElement)) setPhase(phase, false);
+        });
+        button.addEventListener('click', () => { setCourse(true); showPhase(phase); });
+        button.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault(); showPhase(phase); phase.querySelector('.submenu a').focus();
+            }
+        });
+    });
+    course.addEventListener('keydown', e => {
+        if (e.key !== 'Escape') return;
+        e.preventDefault();
+        const phase = e.target.closest('.phase.phase-open');
+        if (phase) { setPhase(phase, false); phase.querySelector('.phase-trigger').focus(); }
+        else { setCourse(false); trigger.focus(); }
+    });
+    course.addEventListener('focusout', e => { if (!course.contains(e.relatedTarget) && !course.matches(':hover')) setCourse(false); });
+    document.addEventListener('click', e => { if (!course.contains(e.target)) setCourse(false); });
+})();
+
 /* ================= DROPDOWN ================= */
 
 function toggleSelect(event, id) {

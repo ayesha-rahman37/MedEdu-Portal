@@ -2784,3 +2784,23 @@ h2 {
     text-align:center;
     font-size:20px;
 }
+/* Course navigation: same menu design, button controls instead of a flat-list link. */
+.navbar .course-trigger {
+    appearance: none; background: transparent; border: 0; font-family: inherit;
+    color: #3a2f2f; padding: 10px 15px; border-radius: 8px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: 0.3s;
+}
+.navbar .course-trigger:hover { background: #e3b7b7; color: white; }
+.course-select .select-options > .phase { padding: 0; }
+.course-select .phase-trigger {
+    display: block; width: 100%; padding: 10px 16px; text-align: left;
+    font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer;
+}
+/* JavaScript manages open state for mouse, keyboard and touch. */
+.course-select.enhanced .select-options,
+.course-select.enhanced .phase .submenu { display: none; }
+.course-select.enhanced.course-open .select-options,
+.course-select.enhanced .phase.phase-open .submenu { display: block; }
+.course-trigger:focus-visible, .phase-trigger:focus-visible, .course-select .submenu a:focus-visible {
+    outline: 2px solid #704a4a; outline-offset: -2px;
+}
